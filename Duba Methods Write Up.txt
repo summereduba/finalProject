@@ -1,0 +1,82 @@
+﻿Summer Duba
+Methods Write Up
+11/16/2026
+Do reef-associated fishes have different morphology and evolutionary optima than non-reef-associated fishes?
+Analyses: pgls and hOUwie
+Datasets
+Morphology
+FishShapes v1 (Price et al., 2022)
+* Linear measurements of body shape: standard length, maximum body depth, maximum fish width, lower jaw length, mouth width, head depth, minimum caudal peduncle depth, and minimum caudal peduncle width
+* Publicly available on Dryad: https://doi.org/10.5061/dryad.vt4b8gtvf
+Ecology
+FishBase (Froese & Pauly, 2026)
+* Can filter for fishes that have ‘reef’ in their habitat description or not
+        Phylogeny
+Fish Tree of Life (Rabosky et al., 2018)
+* Time-calibrated phylogeny
+        
+R Packages
+        rfishbase (Boettiger et al., 2012)
+* For access to FishBase
+* which_fish()
+   * reef <- which_fish(“reef”, “habitat”, fish.data)
+   * reef_species <- fish_names(fish.data[reef])
+        fishtree (Chang et al., 2019)
+* For access to Fish Tree of Life
+* fishtree_phylogeny()
+        dplyr (Wickham et al., 2019)
+* For data cleaning/formatting
+* mutate(), summarize(), group_by()
+        caper (Orme et al., 2025)
+* To run pgls() to test whether reef association predicts morphological traits after accounting for phylogeny
+OUwie (Boyko et al., 2023)
+* To run hOUwie() with discrete habitat states and continuous morphological trait values, with hidden rate category
+        Dependencies/Useful
+* tidyr (Wickham et al., 2026), phytools (Revell, 2012), geiger (Harmon, 2008) ape (Paradis & Schliep, 2019)
+
+
+Workflow & Parameters
+1. Load FishShapes v1 data set (includes raw measurements of 8 traits with multiple individuals per species)
+2. Standardize data using dplyr
+   1. Log-Shape Ratio for each trait for each individual
+      1. log(trait )
+   2. Calculate species-level means of log-shape ratios
+   3. Center (subtracting mean) and scale (divide by standard deviation) species data
+   3. Get marine species with reef/non-reef classification from FishBase using rfishbase
+   1. 0 = non-reef-associated, 1 = reef-associated
+   4. Standardize names and match/prune species to fishtree phylogeny using fishtree and ape
+   5. Plot a tree with tips colored by reef/non-reef association
+   6. Run a PGLS to test whether reef associated fishes differ morphologically from non-reef associated fishes
+   1. Predictor: reef association (0/1)
+   2. Responses: morphological traits
+   3. Lambda = “ML”
+   4. Significance at 
+      7. Run hOUwie analyses to test whether reef-associated and non-reef-associated lineages have evolved towards different morphological optima
+      1. Discrete character: reef association (0/1)
+      2. Continuous characters: morphological traits
+      3. nSim = 100
+      4. OU1 vs OUM: do reef-associated and non-reef associated fishes have different morphological optima?
+      5. BM1 vs BMV: do reef-associated and non-reef associated fishes have different rates of morphological evolution?
+      6. Character-dependent vs character-independent hidden-state models: does reef association explain morphological evolution better than an unobserved character state?
+      1. null.model = TRUE and rate.cat = 2 to test for hidden evolutionary rate categories
+      7. Compare using AICc and BIC model weights
+      8. Plot results
+
+
+
+
+
+
+References
+Boettiger, C., Temple Lang, D., & Wainwright, P. (2012). rfishbase: Exploring, manipulating and visualizing FishBase data from R. Journal of Fish Biology. https://doi.org/10.1111/j.1095-8649.2012.03464.x
+Boyko, J. D., O’Meara, B. C., & Beaulieu, J. M. (2023). A novel method for jointly modeling the evolution of discrete and continuous traits. Evolution, 77(3), 836–851. https://doi.org/10.1093/evolut/qpad002
+Chang, J., Rabosky, D. L., Smith, S. A., & Alfaro, M. E. (2019). An R package and online resource for macroevolutionary studies using the ray-finned fish tree of life. Methods in Ecology and Evolution, 10, 1118–1124. https://doi.org/10.1111/2041-210x.13182
+Froese, R., & Pauly, D. (Eds.). (2026). FishBase (Version 06/2026) [Database]. https://www.fishbase.org
+Harmon, L. J., Weir, J. T., Brock, C. D., Glor, R. E., & Challenger, W. (2008). GEIGER: Investigating evolutionary radiations. Bioinformatics, 24(1), 129–131. https://doi.org/10.1093/bioinformatics/btm538
+Orme D, Freckleton R, Thomas G, Petzoldt T, Fritz S, Isaac N, Pearse W. (2025). caper: Comparative Analyses of Phylogenetics and Evolution in R. R package version 1.0.4, https://github.com/davidorme/caper.
+Paradis, E., & Schliep, K. (2019). ape 5.0: an environment for modern phylogenetics and evolutionary analyses in R. Bioinformatics, 35(3), 526-528. https://doi.org/10.1093/bioinformatics/bty633
+Price, S. A., Friedman, S. T., Corn, K. A., Larouche, O., Brockelsby, K., Lee, A. J., Nagaraj, M., et al. (2022). FishShapes v1: Functionally relevant measurements of teleost shape and size on three dimensions. Ecology, 103(12), Article e3829. https://doi.org/10.1002/ecy.3829
+Rabosky, D. L., Chang, J., Title, P. O., Cowman, P. F., Sallan, L., Friedman, M., Kaschner, K., Garilao, C., Near, T. J., Coll, M., & Alfaro, M. E. (2018). An inverse latitudinal gradient in speciation rate for marine fishes. Nature, 559(7714), 392–395. https://doi.org/10.1038/s41586-018-0273-1
+Revell, L. J. (2012). phytools: An R package for phylogenetic comparative biology (and other things). Methods in Ecology and Evolution, 3, 217–223.
+Wickham, H., François, R., Henry, L., Müller, K., & Vaughan, D. (2026). dplyr: A grammar of data manipulation (Version 1.2.1) [R package]. https://dplyr.tidyverse.org
+Wickham, H., Vaughan, D., & Girlich, M. (2026). tidyr: Tidy messy data (Version 1.3.2) [R package]. https://tidyr.tidyverse.org
