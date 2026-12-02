@@ -25,10 +25,10 @@ Outputs should all be saved to a new folder titled "Output".
 * reefMorphologyMatched.csv -> dataset with standardized data (species means of log-shape ratios, centered and scaled) pruned to fish with habitat classifications from FishBase and listed on the Fish Tree of Life.
 * reefPrunedTree.tre -> tree file from the Fish Tree of Life pruned to matched data set.
 * reefTreePlot.pdf -> fan tree of pruned species, with colored dots at tips indicating whether the species is reef-associated or not.
-* pglsResults.csv ->
-* pglsEffects.pdf
-* houwieFits.rds
-* houwieModelTable.csv
-* houwieHypothesisTests.csv
-* houwieWeights.pdf
-* houwieOptima.pdf
+* pglsResults.csv -> pgls results for each trait run (including estimate and significance).
+* pglsEffects.pdf -> plot of trait pgls estimates with CIs and colored by significance.
+* houwieFits.rds -> saves finished hOUwie fits after each trait.
+* houwieModelTable.csv -> model comparison of AICc and BIC weights for OU1 and OUM models for each trait.
+* houwieHypothesisTests.csv -> summary table comparing OU1 and OUM for each trait, listing which model is favored given the delta AICc and delta BIC weights.
+* houwieWeights.pdf -> plot of hOUwie model weights per trait.
+* houwieOptima.pdf -> estimated optima (theta) from the OUM fits for each trait.
