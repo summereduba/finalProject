@@ -16,12 +16,13 @@ This code uses phylogenetic comparative methods to test whether reef-associated 
 ### Input: 
 The user must have the FishShapesv1 dataset downloaded from the Price et al., 2022 Dryad repository (https://doi.org/10.5061/dryad.vt4b8gtvf). In my code, I have named this file "FishShapesv1.csv", but you can specify the file name in line 33 of the code. Make sure the data file is located in your working directory.
 
-### Usage: Include example commands and/or screenshots showing how the scripts are meant to be used and in what order. 
+### Usage: 
 This script is intended to run top to bottom as a standalone script in R, using the FishShapesv1 file as its only input file.
 If you'd like to just run the pgls, only run lines 1-210 or set RUN_HOUWIE = FALSE in line 35.
 
-*May need to use SLURM script to submit to HPC
-#USAGE: sbatch finalProject.slurm*
+*May need to use SLURM script to submit to HPC*
+
+*#USAGE: sbatch finalProject.slurm*
 
 ### Output: 
 Outputs should all be saved to a new folder titled "Output". 
