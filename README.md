@@ -8,8 +8,8 @@ This code uses phylogenetic comparative methods to test whether reef-associated 
 
 ### Setup: List any prerequisites, install steps, and/or configuration steps (modules to load)
 1. Install and load packages (lines 9-29).
-  a. OUwie may need a remote to install (see line 11)
-  b. The rfishbase package scrapes the FishBase online database, so wherever you are running the code will need internet access.
+  * OUwie may need a remote to install (see line 11)
+  *  The rfishbase package scrapes the FishBase online database, so wherever you are running the code will need internet access.
 2. User settings/configurations: lines 32-39, can specify output folder, whether or not to run hOUwie (since it takes forever), the number of simulations, alpha, transition model, and whether to re-scale data after pruning to the tree.
 3. You can change the plot colors in lines 57-66 if you'd like!
 
@@ -18,6 +18,17 @@ The user must have the FishShapesv1 dataset downloaded from the Price et al., 20
 
 ### Usage: Include example commands and/or screenshots showing how the scripts are meant to be used and in what order. 
 This script is intended to run top to bottom as a standalone script, using the FishShapesv1 file as its only input file.
-If you'd like to just run the pgls, only run lines 1-210.
+If you'd like to just run the pgls, only run lines 1-210 or set RUN_HOUWIE = FALSE in line 35.
 
 ### Output: Describe the final output files.
+Outputs should all be saved to a new folder titled "Output". 
+* reefMorphologyMatched.csv -> dataset with standardized data (species means of log-shape ratios, centered and scaled) pruned to fish with habitat classifications from FishBase and listed on the Fish Tree of Life.
+* reefPrunedTree.tre -> tree file from the Fish Tree of Life pruned to matched data set.
+* reefTreePlot.pdf -> fan tree of pruned species, with colored dots at tips indicating whether the species is reef-associated or not.
+* pglsResults.csv ->
+* pglsEffects.pdf
+* houwieFits.rds
+* houwieModelTable.csv
+* houwieHypothesisTests.csv
+* houwieWeights.pdf
+* houwieOptima.pdf
