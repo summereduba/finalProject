@@ -20,7 +20,7 @@ The user must have the FishShapesv1 dataset downloaded from the Price et al., 20
 This script is intended to run top to bottom as a standalone script in R, using the FishShapesv1 file as its only input file.
 If you'd like to just run the pgls, only run lines 1-210 or set RUN_HOUWIE = FALSE in line 35.
 
-*May need to add SLURM script to submit to HPC*
+*May need to use SLURM script to submit to HPC*
 
 ### Output: 
 Outputs should all be saved to a new folder titled "Output". 
