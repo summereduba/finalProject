@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=finalProject       
 #SBATCH --account=corn          # generally, set to either class, project, or your PIs last name
-#SBATCH --partition=project          # can use cas if that partition is available to you
+#SBATCH --partition=cas          # can use cas if that partition is available to you
 #SBATCH --mail-user=summer.duba@wsu.edu       
 #SBATCH --mail-type=END,FAIL       # options include BEGIN,END,FAIL many people remove END to reduce emails
 #SBATCH --nodes=1
