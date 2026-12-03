@@ -14,10 +14,9 @@
 
 #USAGE: sbatch finalProject.slurm
 
-#check module avail r
-module load r
+module load conda-env/ouwie.r45
 
-Rscript --vanilla compToolProjv2.r
+Rscript compToolProjv2.r
 
 
 
