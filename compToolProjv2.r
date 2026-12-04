@@ -28,6 +28,11 @@ library(caper)
 library(OUwie)
 library(phylolm)
 
+  select    <- dplyr::select
+  filter    <- dplyr::filter
+  rename    <- dplyr::rename
+  mutate    <- dplyr::mutate
+  summarize <- dplyr::summarize
 
 # User settings ─────────────────────────────────────────────────────────────
 data_file      <- "FishShapesv1.csv"
