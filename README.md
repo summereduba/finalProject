@@ -44,3 +44,11 @@ Outputs should all be saved to a new folder titled "Output".
 * houwieHypothesisTests.csv -> summary table comparing OU1 and OUM for each trait, listing which model is favored given the delta AICc and delta BIC weights.
 * houwieWeights.pdf -> plot of hOUwie model weights per trait.
 * houwieOptima.pdf -> estimated optima (theta) from the OUM fits for each trait.
+
+### Figures:
+<img width="1800" height="1800" alt="reefTreePlot" src="https://github.com/user-attachments/assets/1b715480-bea7-4750-a1f8-f6f4e81d6fa6" />
+
+<img width="1400" height="1000" alt="pglsEffects" src="https://github.com/user-attachments/assets/f76a23cd-9b1b-4543-bf3e-c5c7010b13f5" />
+
+<img width="1600" height="2000" alt="houwieWeights" src="https://github.com/user-attachments/assets/56627002-3f45-4aa1-a8cc-20ce9d595387" />
+
