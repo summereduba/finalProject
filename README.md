@@ -7,11 +7,16 @@
 This code uses phylogenetic comparative methods to test whether reef-associated fishes have different morphologies (using pgls) and evolutionary optima (using hOUwie) than non-reef-associated fishes. It combines a morphological dataset (Price et al., 2022), ecological data (Froese & Pauly, 2026), and a time-calibrated phylogeny (Rabosky et al., 2018)
 
 ### Setup: 
-1. Install and load packages (lines 9-29).
-  * OUwie may need a remote to install (see line 11)
+A. Open the SLURM job in the terminal and run it (see Usage section). 
+        *sbatch finalProject.slurm*
+
+        If not using SLURM:
+B. Install and load packages (lines 9-29).
+  *  OUwie may need a remote to install (see line 11)
   *  The rfishbase package scrapes the FishBase online database, so wherever you are running the code will need internet access.
-2. User settings/configurations: lines 32-39, can specify output folder, whether or not to run hOUwie (since it takes forever), the number of simulations, alpha, transition model, and whether to re-scale data after pruning to the tree.
-3. You can change the plot colors in lines 57-66 if you'd like!
+
+- User settings/configurations: lines 32-39, can specify output folder, whether or not to run hOUwie (since it takes forever), the number of simulations, alpha, transition model, and whether to re-scale data after pruning to the tree.
+- You can change the plot colors in lines 57-66 if you'd like!
 
 ### Input: 
 The user must have the FishShapesv1 dataset downloaded from the Price et al., 2022 Dryad repository (https://doi.org/10.5061/dryad.vt4b8gtvf). In my code, I have named this file "FishShapesv1.csv", but you can specify the file name in line 33 of the code. Make sure the data file is located in your working directory.
@@ -21,6 +26,8 @@ This script is intended to run top to bottom as a standalone script in R, using 
 If you'd like to just run the pgls, only run lines 1-210 or set RUN_HOUWIE = FALSE in line 35.
 
 *Use SLURM script to submit to HPC, make sure Jupyter notebook is set to account = corn, partition = cas*
+
+*The SLURM job will load in the conda environment with the required packages and dependencies for the code to run (conda-env/env.r45)* 
 
 *#USAGE: sbatch finalProject.slurm*
 
