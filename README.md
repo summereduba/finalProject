@@ -4,7 +4,7 @@
 
 
 ### Purpose:
-This code uses phylogenetic comparative methods to test whether reef-associated fishes have different morphologies (using pgls to test relationships between traits across species, accounting for shared evolutionary history) and evolutionary optima (using hOUwie, which jointly models the evolution of discrete and continuous traits) than non-reef-associated fishes. It combines a morphological dataset (Price et al., 2022), ecological data (Froese & Pauly, 2026), and a time-calibrated phylogeny (Rabosky et al., 2018)
+This code uses phylogenetic comparative methods to test whether reef-associated fishes have different morphologies (using pgls to test relationships between traits across species, accounting for shared evolutionary history) and evolutionary optima (using OUwie, which jointly models the evolution of discrete and continuous traits) than non-reef-associated fishes. It combines a morphological dataset (Price et al., 2022), ecological data (Froese & Pauly, 2026), and a time-calibrated phylogeny (Rabosky et al., 2018)
 
 ### Setup: 
 A. Open the SLURM job in the terminal and run it (see Usage section). 
