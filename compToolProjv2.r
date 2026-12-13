@@ -76,12 +76,14 @@ fish_raw <- read.csv(data_file, stringsAsFactors = FALSE)
 
 missing_cols <- setdiff(col_map, names(fish_raw))
 
+# Clean, filter, and format names
 fish_ind <- fish_raw %>%
   rename(all_of(col_map)) %>%
   select(species, all_of(trait_names)) %>%
   mutate(species = gsub(" ", "_", trimws(species))) %>%
   filter(if_all(all_of(trait_names), ~ !is.na(.x) & .x > 0))
 
+# Print number of individuals and species
 cat("Individuals:", nrow(fish_ind),
     "| Species:", n_distinct(fish_ind$species), "\n")
 
@@ -106,12 +108,12 @@ species_scaled <- scale_traits(species_means)
 
 # ══ 3. REEF / NON-REEF CLASSIFICATION (FishBase) ══════════════════════════════
 # 0 = non-reef-associated, 1 = reef-associated (marine species only)
-
 fb_species <- gsub("_", " ", species_scaled$species)
 
+# Scrape fishbase for habitat classification
 fb <- rfishbase::species(fb_species,
                          fields = c("Species", "DemersPelag", "Saltwater"))
-
+# Filter
 reef_class <- fb %>%
   filter(!is.na(DemersPelag), as.logical(Saltwater)) %>%
   mutate(species = gsub(" ", "_", Species),
@@ -119,6 +121,7 @@ reef_class <- fb %>%
   distinct(species, .keep_all = TRUE) %>%
   select(species, habitat = DemersPelag, reef)
 
+# Print number of reef-associated and non-reef associated
 cat("Marine species with classification:", nrow(reef_class),
     "| reef:", sum(reef_class$reef == 1),
     "| non-reef:", sum(reef_class$reef == 0), "\n")
@@ -133,6 +136,7 @@ full_tree <- fishtree::fishtree_phylogeny()          # time-calibrated chronogra
 shared <- intersect(full_tree$tip.label, trait_data$species)
 cat("Species shared between data and tree:", length(shared), "\n")
 
+# Prune tree
 tree <- ape::keep.tip(full_tree, shared)
 if (!ape::is.ultrametric(tree)) tree <- phytools::force.ultrametric(tree, method = "extend")
 
@@ -142,10 +146,12 @@ dat <- trait_data %>%
 
 if (RESCALE_AFTER_MATCH) dat <- scale_traits(dat)
 
+# Stop if tree and data do not match
 stopifnot(identical(dat$species, tree$tip.label))
 chk <- geiger::name.check(tree, data.frame(row.names = dat$species))
 print(chk)
 
+# Save cleaned data file with habitat and pruned tree
 write.csv(dat, file.path(out_dir, "reefMorphologyMatched.csv"), row.names = FALSE)
 ape::write.tree(tree, file.path(out_dir, "reefPrunedTree.tre"))
 
@@ -167,6 +173,7 @@ dev.off()
 dat_df <- as.data.frame(dat)
 rownames(dat_df) <- dat_df$species   # phylolm matches on rownames
 
+# Run pgls, loop over each trait
 pgls_results <- lapply(trait_names, function(tr) {
   fit <- tryCatch(
     phylolm(as.formula(paste(tr, "~ reef")), data = dat_df,
@@ -192,10 +199,12 @@ pgls_results <- lapply(trait_names, function(tr) {
 
 if (nrow(pgls_results) == 0) stop("All PGLS fits failed; check messages above.")
 
+# Adjust p-values
 pgls_results <- pgls_results %>%
   mutate(p_adj_fdr = p.adjust(p_value, method = "BH"),
          significant = p_value < ALPHA)
 
+# Save results as .csv file
 print(pgls_results)
 write.csv(pgls_results, file.path(out_dir, "pglsResults.csv"), row.names = FALSE)
 
@@ -228,6 +237,7 @@ model_grid <- data.frame(continuous_model = c("OU1", "OUM"),
                          null_model       = FALSE,
                          stringsAsFactors = FALSE)
 
+# Fit model over all traits for OU1 and OUM
 fit_houwie <- function(trait, continuous_model, rate_cat, null_model) {
   df <- data.frame(species = dat$species,
                    reg     = dat$reef,
@@ -286,6 +296,7 @@ summarize_fit <- function(key, fit) {
              lnL = lnl, k = k, AICc = aicc, BIC = bic)
 }
 
+# Build summary table
 model_table <- bind_rows(Map(summarize_fit, names(houwie_fits), houwie_fits)) %>%
   mutate(model = paste(continuous_model, design, sep = "-")) %>%
   group_by(trait) %>%
@@ -296,6 +307,7 @@ model_table <- bind_rows(Map(summarize_fit, names(houwie_fits), houwie_fits)) %>
   ungroup() %>%
   arrange(trait, AICc)
 
+# Save results
 print(model_table, n = Inf)
 write.csv(model_table, file.path(out_dir, "houwieModelTable.csv"), row.names = FALSE)
 
