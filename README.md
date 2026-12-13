@@ -46,9 +46,9 @@ Outputs will all be saved to a new folder titled "Output". *Italic represents re
 * houwieOptima.pdf -> estimated optima (theta) from the OUM fits for each trait.
 
 ### Figures:
-<img width="450" height="450" alt="reefTreePlot" src="https://github.com/user-attachments/assets/1b715480-bea7-4750-a1f8-f6f4e81d6fa6" />
+<img width="225" height="225" alt="reefTreePlot" src="https://github.com/user-attachments/assets/1b715480-bea7-4750-a1f8-f6f4e81d6fa6" />
 
-<img width="350" height="250" alt="pglsEffects" src="https://github.com/user-attachments/assets/f76a23cd-9b1b-4543-bf3e-c5c7010b13f5" />
+<img width="175" height="125" alt="pglsEffects" src="https://github.com/user-attachments/assets/f76a23cd-9b1b-4543-bf3e-c5c7010b13f5" />
 
-<img width="400" height="500" alt="houwieWeights" src="https://github.com/user-attachments/assets/56627002-3f45-4aa1-a8cc-20ce9d595387" />
+<img width="200" height="250" alt="houwieWeights" src="https://github.com/user-attachments/assets/56627002-3f45-4aa1-a8cc-20ce9d595387" />
 
