@@ -12,7 +12,7 @@ A. Open the SLURM job in the terminal and run it (see Usage section).
 
  If not using SLURM:
  
-B. Install and load packages (lines 9-29).
+B. Install and load packages (lines 9-29, see also **Usage**).
   *  OUwie may need a remote to install (see line 11)
   *  The rfishbase package scrapes the FishBase online database, so wherever you are running the code will need internet access.
 
