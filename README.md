@@ -24,7 +24,9 @@ The user must have the FishShapesv1 dataset downloaded from the Price et al., 20
 
 ### Usage: 
 First-time users should install the following packages prior to running:
-  ```install.packages(c("rfishbase", "fishtree", "dplyr", "tidyr", "caper", "phytools", "geiger", "ape", "ggplot2", "remotes", "phylolm")) remotes::install_github("thej022214/OUwie")
+  ```
+install.packages(c("rfishbase", "fishtree", "dplyr", "tidyr", "caper", "phytools", "geiger", "ape", "ggplot2", "remotes", "phylolm"))
+remotes::install_github("thej022214/OUwie")
 ```
 
 This script is intended to run top to bottom as a standalone script in R, using the FishShapesv1 file as its only input file.
