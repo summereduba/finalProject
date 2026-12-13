@@ -23,7 +23,7 @@ B. Install and load packages (lines 9-29).
 The user must have the FishShapesv1 dataset downloaded from the Price et al., 2022 Dryad repository (https://doi.org/10.5061/dryad.vt4b8gtvf). In my code, I have named this file "FishShapesv1.csv", but you can specify the file name in line 33 of the code. Make sure the data file is located in your working directory.
 
 ### Usage: 
-First-time users should install the following packages prior to running:
+First-time users should install the following packages prior to running (also commented out in the script):
   ```
 install.packages(c("rfishbase", "fishtree", "dplyr", "tidyr", "caper", "phytools", "geiger", "ape", "ggplot2", "remotes", "phylolm"))
 remotes::install_github("thej022214/OUwie")
@@ -34,7 +34,7 @@ If you'd like to just run the pgls, only run lines 1-210 or set RUN_HOUWIE = FAL
 
 *Use SLURM script to submit to HPC, make sure Jupyter notebook is set to account = corn, partition = cas*
 
-*The SLURM job will load in the conda environment with the required packages and dependencies for the code to run (conda-env/env.r45)* 
+*The SLURM job will load in the conda environment with the required packages and dependencies for the code to run (module load conda-env/ouwie.r45)* 
 
 *#USAGE: sbatch finalProject.slurm*
 
