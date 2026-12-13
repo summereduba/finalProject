@@ -15,7 +15,7 @@ A. (If running for the first time) Install and load packages (lines 9-29 of R Sc
 B. Open the SLURM job in the terminal and run it (see Usage section). 
         *sbatch finalProject.slurm*
 
-- User settings/configurations in .R script: lines 32-39, can specify output folder, whether or not to run hOUwie (since it takes forever), the number of simulations, alpha, transition model, and whether to re-scale data after pruning to the tree.
+- User settings/configurations in .R script: lines 32-39, can specify output folder, whether or not to run OUwie (since it takes forever), the number of simulations, alpha, transition model, and whether to re-scale data after pruning to the tree.
 - You can change the plot colors in lines 57-66 if you'd like!
 
 ### Input: 
