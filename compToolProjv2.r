@@ -6,9 +6,12 @@
 # Ecology   : FishBase (rfishbase)
 # Phylogeny : Fish Tree of Life (fishtree)
 
-#  install.packages(c("rfishbase", "fishtree", "dplyr", "tidyr", "caper",
-#                    "phytools", "geiger", "ape", "ggplot2", "remotes", "phylolm"))
+#  If using conda environment, run this first to install packages
+#  install.packages(c("fishtree", "dplyr", "tidyr", "caper", "phytools", "geiger", "ape", "ggplot2", "remotes", "phylolm"))
+
+#  If not using conda environment, you'll need these, too
 #  remotes::install_github("thej022214/OUwie")
+#  install.packages("rfishbase")
 
 #Code References
 #https://github.com/thej022214/OUwie/tree/master/vignettes
