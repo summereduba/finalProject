@@ -7,16 +7,14 @@
 This code uses phylogenetic comparative methods to test whether reef-associated fishes have different morphologies (using pgls to test relationships between traits across species, accounting for shared evolutionary history) and evolutionary optima (using OUwie, which jointly models the evolution of discrete and continuous traits) than non-reef-associated fishes. It combines a morphological dataset (Price et al., 2022), ecological data (Froese & Pauly, 2026), and a time-calibrated phylogeny (Rabosky et al., 2018)
 
 ### Setup: 
-A. Open the SLURM job in the terminal and run it (see Usage section). 
-        *sbatch finalProject.slurm*
-
- If not using SLURM:
- 
-B. Install and load packages (lines 9-29, see also **Usage**).
+A. (If running for the first time) Install and load packages (lines 9-29 of R Script, see also **Usage** for code).
   *  OUwie may need a remote to install (see line 11)
   *  The rfishbase package scrapes the FishBase online database, so wherever you are running the code will need internet access.
 
-- User settings/configurations: lines 32-39, can specify output folder, whether or not to run hOUwie (since it takes forever), the number of simulations, alpha, transition model, and whether to re-scale data after pruning to the tree.
+B. Open the SLURM job in the terminal and run it (see Usage section). 
+        *sbatch finalProject.slurm*
+
+- User settings/configurations in .R script: lines 32-39, can specify output folder, whether or not to run hOUwie (since it takes forever), the number of simulations, alpha, transition model, and whether to re-scale data after pruning to the tree.
 - You can change the plot colors in lines 57-66 if you'd like!
 
 ### Input: 
