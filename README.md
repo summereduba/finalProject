@@ -8,8 +8,9 @@ This code uses phylogenetic comparative methods to test whether reef-associated 
 
 ### Setup: 
 A. (If running for the first time) Install and load packages (lines 9-29 of R Script, see also **Usage** for code).
-  *  OUwie may need a remote to install (see line 11)
-  *  The rfishbase package scrapes the FishBase online database, so wherever you are running the code will need internet access.
+  * If running on HPC: OUwie and rfishbase are already installed in the conda environment conda-env/ouwie.r45
+  * If not running on HPC: OUwie may need a remote to install (see line 11)
+  * The rfishbase package scrapes the FishBase online database, so wherever you are running the code will need internet access
 
 B. Open the SLURM job in the terminal and run it (see Usage section). 
         *sbatch finalProject.slurm*
@@ -23,8 +24,11 @@ The user must have the FishShapesv1 dataset downloaded from the Price et al., 20
 ### Usage: 
 First-time users should install the following packages prior to running (also commented out in the script):
   ```
-install.packages(c("rfishbase", "fishtree", "dplyr", "tidyr", "caper", "phytools", "geiger", "ape", "ggplot2", "remotes", "phylolm"))
+install.packages(c("fishtree", "dplyr", "tidyr", "caper", "phytools", "geiger", "ape", "ggplot2", "remotes", "phylolm"))
+
+#If not using conda environment
 remotes::install_github("thej022214/OUwie")
+install.packages("rfishbase")
 ```
 
 This script is intended to run top to bottom as a standalone script in R, using the FishShapesv1 file as its only input file.
