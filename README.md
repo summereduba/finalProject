@@ -4,7 +4,7 @@
 
 
 ### Purpose:
-This code uses phylogenetic comparative methods to test whether reef-associated fishes have different morphologies (using pgls) and evolutionary optima (using hOUwie) than non-reef-associated fishes. It combines a morphological dataset (Price et al., 2022), ecological data (Froese & Pauly, 2026), and a time-calibrated phylogeny (Rabosky et al., 2018)
+This code uses phylogenetic comparative methods to test whether reef-associated fishes have different morphologies (using pgls to test relationships between traits across species, accounting for shared evolutionary history) and evolutionary optima (using hOUwie, which jointly models the evolution of discrete and continuous traits) than non-reef-associated fishes. It combines a morphological dataset (Price et al., 2022), ecological data (Froese & Pauly, 2026), and a time-calibrated phylogeny (Rabosky et al., 2018)
 
 ### Setup: 
 A. Open the SLURM job in the terminal and run it (see Usage section). 
@@ -33,22 +33,22 @@ If you'd like to just run the pgls, only run lines 1-210 or set RUN_HOUWIE = FAL
 *#USAGE: sbatch finalProject.slurm*
 
 ### Output: 
-Outputs should all be saved to a new folder titled "Output". 
+Outputs will all be saved to a new folder titled "Output". *Italic represents results outputs*
 * reefMorphologyMatched.csv -> dataset with standardized data (species means of log-shape ratios, centered and scaled) pruned to fish with habitat classifications from FishBase and listed on the Fish Tree of Life.
 * reefPrunedTree.tre -> tree file from the Fish Tree of Life pruned to matched data set.
 * reefTreePlot.pdf -> fan tree of pruned species, with colored dots at tips indicating whether the species is reef-associated or not.
-* pglsResults.csv -> pgls results for each trait run (including estimate and significance).
+* *pglsResults.csv* -> pgls results for each trait run (including estimate and significance) to evaluate whether reef-associated and non-reef associated fishes significantly differ in anatomical traits.
 * pglsEffects.pdf -> plot of trait pgls estimates with CIs and colored by significance.
 * houwieFits.rds -> saves finished hOUwie fits after each trait.
-* houwieModelTable.csv -> model comparison of AICc and BIC weights for OU1 and OUM models for each trait.
-* houwieHypothesisTests.csv -> summary table comparing OU1 and OUM for each trait, listing which model is favored given the delta AICc and delta BIC weights.
+* *houwieModelTable.csv* -> model comparison of AICc and BIC weights for OU1 (single-optima) and OUM (multi-optima) models for each trait to evaluate whether reef-associated and non-reef associated fishes have different evolutionary optima across anatomical traits.
+* *houwieHypothesisTests.csv* -> summary table comparing OU1 (single-optimum) and OUM (multi-optima) for each trait, listing which model is favored given the delta AICc and delta BIC weights.
 * houwieWeights.pdf -> plot of hOUwie model weights per trait.
 * houwieOptima.pdf -> estimated optima (theta) from the OUM fits for each trait.
 
 ### Figures:
-<img width="1800" height="1800" alt="reefTreePlot" src="https://github.com/user-attachments/assets/1b715480-bea7-4750-a1f8-f6f4e81d6fa6" />
+<img width="900" height="900" alt="reefTreePlot" src="https://github.com/user-attachments/assets/1b715480-bea7-4750-a1f8-f6f4e81d6fa6" />
 
-<img width="1400" height="1000" alt="pglsEffects" src="https://github.com/user-attachments/assets/f76a23cd-9b1b-4543-bf3e-c5c7010b13f5" />
+<img width="700" height="500" alt="pglsEffects" src="https://github.com/user-attachments/assets/f76a23cd-9b1b-4543-bf3e-c5c7010b13f5" />
 
-<img width="1600" height="2000" alt="houwieWeights" src="https://github.com/user-attachments/assets/56627002-3f45-4aa1-a8cc-20ce9d595387" />
+<img width="800" height="1000" alt="houwieWeights" src="https://github.com/user-attachments/assets/56627002-3f45-4aa1-a8cc-20ce9d595387" />
 
